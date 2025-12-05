@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Girlfriend?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .heart-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.3;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 24px;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .proposal-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .proposal-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: -1;
+            animation: sparkle 20s linear infinite;
+        }
+        
+        @keyframes sparkle {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h1 {
+            color: #ff4d6d;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: heartbeat 1.5s infinite alternate;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white;
+        }
+        
+        .btn-yes:hover {
+            background: linear-gradient(to right, #45a049, #1B5E20);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-no {
+            background: linear-gradient(to right, #f44336, #c62828);
+            color: white;
+            position: relative;
+            transition: all 0.1s ease;
+        }
+        
+        .btn-no:hover {
+            background: linear-gradient(to right, #e53935, #b71c1c);
+        }
+        
+        .message-container {
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffd6e0, #ffeff3);
+            border-radius: 15px;
+            display: none;
+            animation: fadeIn 1.5s ease;
+            border-left: 5px solid #ff4d6d;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message-title {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .message-content {
+            color: #555;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .message-signature {
+            color: #ff4d6d;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: right;
+        }
+        
+        .hearts-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .heart-icon {
+            color: #ff4d6d;
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .heart-icon:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+        
+        .heart-icon:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        
+        .heart-icon:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+        
+        .heart-icon:nth-child(5) {
+            animation-delay: 1.2s;
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            color: #777;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.3rem;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-background" id="heartBackground"></div>
+    
+    <div class="container">
+        <div class="proposal-box">
+            <h1>Do You Love Me?</h1>
+            <p class="subtitle">My dearest, from the moment we met, you've brought so much joy into my life. <br> Today, I want to ask you something very important...</p>
+            
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="yesButton">
+                    <i class="fas fa-heart"></i> Yes, I Do!
+                </button>
+                <button class="btn btn-no" id="noButton">
+                    <i class="fas fa-times"></i> No
+                </button>
+            </div>
+            
+            <div class="instructions">
+                <p>Hint: The "No" button might be a bit shy... try to catch it!</p>
+            </div>
+            
+            <div class="message-container" id="messageContainer">
+                <h2 class="message-title">You've Made Me the Happiest Person!</h2>
+                <p class="message-content">
+                    My love, saying "yes" to this question means more to me than words can express. 
+                    From this day forward, I promise to cherish every moment with you, to support you in all your dreams, 
+                    to laugh with you in joy, and hold you close in difficult times. 
+                    You are the most amazing person I've ever known, and I can't wait to build a beautiful future together.
+                </p>
+                <p class="message-content">
+                    This is just the beginning of our wonderful journey. Thank you for choosing to walk this path with me.
+                </p>
+                <div class="hearts-container">
+                    <div class="heart-icon">❤️</div>
+                    <div class="heart-icon">❤️</div>
+                    <div class="heart-icon">❤️</div>
+                    <div class="heart-icon">❤️</div>
+                    <div class="heart-icon">❤️</div>
+                </div>
+                <p class="message-signature">With all my love, forever and always.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts in background
+        const heartBackground = document.getElementById('heartBackground');
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.top = `${Math.random() * 100}%`;
+            heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+            heart.style.animationDelay = `${Math.random() * 5}s`;
+            heartBackground.appendChild(heart);
+        }
+        
+        // Get the buttons and message container
+        const yesButton = document.getElementById('yesButton');
+        const noButton = document.getElementById('noButton');
+        const messageContainer = document.getElementById('messageContainer');
+        
+        // Make the "No" button move randomly
+        noButton.addEventListener('mouseover', function() {
+            moveButtonRandomly();
+        });
+        
+        noButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveButtonRandomly();
+        });
+        
+        function moveButtonRandomly() {
+            // Get button and container dimensions
+            const buttonWidth = noButton.offsetWidth;
+            const buttonHeight = noButton.offsetHeight;
+            const container = document.querySelector('.proposal-box');
+            const containerWidth = container.offsetWidth;
+            const containerHeight = container.offsetHeight;
+            
+            // Calculate max positions to keep button inside container
+            const maxX = containerWidth - buttonWidth - 40; // 40px padding
+            const maxY = containerHeight - buttonHeight - 100; // 100px to keep it visible
+            
+            // Generate random position
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Apply new position with smooth transition
+            noButton.style.transition = 'all 0.5s ease';
+            noButton.style.position = 'absolute';
+            noButton.style.left = `${randomX}px`;
+            noButton.style.top = `${randomY}px`;
+            
+            // Add a little rotation for fun
+            noButton.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+        }
+        
+        // Handle "Yes" button click
+        yesButton.addEventListener('click', function() {
+            // Hide the buttons and question
+            document.querySelector('.buttons-container').style.display = 'none';
+            document.querySelector('.instructions').style.display = 'none';
+            
+            // Update the title
+            document.querySelector('h1').textContent = "She Said YES!";
+            document.querySelector('h1').style.animation = 'none';
+            
+            // Update the subtitle
+            document.querySelector('.subtitle').innerHTML = "This is the beginning of our beautiful journey together. <br> I love you more than words can express!";
+            
+            // Show the romantic message
+            messageContainer.style.display = 'block';
+            
+            // Create floating hearts animation
+            createCelebrationHearts();
+            
+            // Play celebration sound (optional)
+            playCelebrationSound();
+        });
+        
+        function createCelebrationHearts() {
+            const proposalBox = document.querySelector('.proposal-box');
+            
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'absolute';
+                heart.style.color = '#ff4d6d';
+                heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.opacity = '0';
+                heart.style.zIndex = '1';
+                
+                // Animation
+                heart.animate([
+                    { opacity: 0, transform: 'scale(0) translateY(0)' },
+                    { opacity: 1, transform: 'scale(1) translateY(-20px)' },
+                    { opacity: 0, transform: 'scale(0.5) translateY(-100px)' }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    delay: Math.random() * 1000
+                });
+                
+                proposalBox.appendChild(heart);
+                
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        }
+        
+        function playCelebrationSound() {
+            // Create a simple celebration sound using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+                oscillator.frequency.setValueAtTime(1046.50, audioContext.currentTime + 0.3); // C6
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("Audio not supported in this browser");
+            }
+        }
+        
+        // Initialize the "No" button position
+        window.addEventListener('load', function() {
+            // Set initial position for the no button
+            noButton.style.position = 'relative';
+            noButton.style.left = '0';
+            noButton.style.top = '0';
+        });
+    </script>
+</body>
+</html>
